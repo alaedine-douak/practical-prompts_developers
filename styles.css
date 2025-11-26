@@ -1,0 +1,94 @@
+:root{
+  --bg:#f6f8fa;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#0f172a;
+  --primary:#2563eb;
+  --border:rgba(15,23,42,0.08);
+  --glass:rgba(15,23,42,0.03);
+  --radius:10px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--accent);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.app{max-width:980px;margin:36px auto;padding:24px}
+.header{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.header h1{margin:0;font-size:1.6rem}
+.subtitle{margin:0;color:var(--muted);font-size:0.95rem}
+
+.main{display:grid;grid-template-columns:380px 1fr;gap:20px}
+.prompt-form{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 1px 0 var(--border);border:1px solid var(--glass)}
+.field{display:flex;flex-direction:column;margin-bottom:12px}
+.label-text{font-size:0.85rem;color:var(--muted);margin-bottom:6px}
+input[type=text],textarea{font-family:inherit;padding:10px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--accent);outline:none}
+textarea{resize:vertical}
+.actions{display:flex;justify-content:flex-end}
+.btn{border:0;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+.btn.primary{background:linear-gradient(180deg,var(--primary),#1d4ed8);color:white}
+
+.prompts{display:flex;flex-direction:column;gap:12px}
+.prompt-card{background:var(--card);padding:14px;border-radius:10px;border:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.prompt-meta{flex:1}
+.prompt-card h3{margin:0 0 6px 0;font-size:1rem}
+.preview{margin:0;color:var(--muted);font-size:0.95rem}
+.card-actions{display:flex;flex-direction:column;gap:8px}
+.delete{background:transparent;border:1px solid rgba(255,59,48,0.12);color:#ef4444;padding:6px 8px;border-radius:8px;cursor:pointer}
+
+/* Metadata display inside prompt card */
+.meta-row{display:flex;gap:12px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.meta-item{font-size:0.85rem;color:var(--muted);background:rgba(15,23,42,0.02);padding:6px 8px;border-radius:8px;border:1px solid var(--glass)}
+.confidence-badge{display:inline-block;padding:4px 8px;border-radius:999px;color:white;font-weight:700;font-size:0.8rem}
+.confidence-high{background:#16a34a}
+.confidence-medium{background:#f59e0b}
+.confidence-low{background:#ef4444}
+
+.footer{margin-top:18px;color:var(--muted);font-size:0.9rem;text-align:center}
+
+@media (max-width:880px){
+  .main{grid-template-columns:1fr;}
+}
+
+/* Rating component styles */
+.rating{display:flex;align-items:center;gap:10px;margin-top:10px}
+.stars{display:flex;gap:6px}
+.star{appearance:none;border:0;background:transparent;cursor:pointer;font-size:20px;line-height:1;padding:6px;border-radius:6px;color:#cbd5e1;transition:transform .12s ease,color .12s ease}
+.star:focus{outline:2px solid rgba(37,99,235,0.2);transform:scale(1.05)}
+.star:hover{transform:scale(1.08)}
+.star.filled{color:#f59e0b;text-shadow:0 1px 0 rgba(0,0,0,0.05)}
+.rating-meta{font-size:0.9rem;color:var(--muted)}
+.rating-clear{background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:0.85rem;padding:4px}
+
+/* Notes section styles */
+.notes-section{margin-top:12px;border-top:1px dashed var(--glass);padding-top:12px}
+.notes-list{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.note-item{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:8px;border-radius:8px;background:linear-gradient(180deg,rgba(15,23,42,0.01),transparent);border:1px solid var(--glass);transition:transform .18s ease,opacity .18s ease}
+.note-item.removing{transform:scale(.98);opacity:0}
+.note-text{white-space:pre-wrap;color:var(--accent);flex:1}
+.note-controls{display:flex;gap:8px;margin-left:10px}
+.note-add{display:flex;gap:8px;align-items:flex-start}
+.note-input{flex:1;padding:8px;border-radius:8px;border:1px solid var(--border);resize:vertical;font-family:inherit}
+.note-edit{width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);resize:vertical;font-family:inherit}
+.note-add.saved, .note-item.saved{animation:savePulse .9s ease}
+
+@keyframes savePulse{
+  0%{box-shadow:0 0 0 0 rgba(16,185,129,0.0)}
+  10%{box-shadow:0 0 0 6px rgba(16,185,129,0.12)}
+  50%{box-shadow:0 0 0 10px rgba(16,185,129,0.06)}
+  100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}
+}
+
+/* small responsive adjustments for notes */
+@media (max-width:880px){
+  .note-controls{margin-left:0}
+  .note-add{flex-direction:column}
+  .note-add .add-note{align-self:flex-end}
+}
